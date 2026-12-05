@@ -4,6 +4,7 @@ import { renderHint } from './hints.js';
 import { renderQuiz } from './quiz.js';
 import { renderDocument, usesDocument } from './documents.js';
 import { addReportControl } from './report.js';
+import { addLessonEditor } from './lesson-edit.js';
 
 const studentTools = {
   hint: {
@@ -158,6 +159,9 @@ function renderSaved() {
         card.append(textElement('p', item.answer));
       }
       if (item.key) addKey(card, item.key);
+      if (workspace === 'teacher' && (item.mode === 'lesson' || modeForLabel(item.label) === 'lesson')) {
+        addLessonEditor(card, item.answer, renderSaved);
+      }
       if (item.id && item.workspace) addReportControl(card, { id: item.id, workspace, mode: item.mode ?? modeForLabel(item.label) ?? 'saved' });
       const remove = textElement('button', 'Remove');
       remove.type = 'button';
@@ -247,6 +251,7 @@ function addMessage(role, text, saveable = false) {
   else content.append(textElement('p', answer));
   message.append(content);
   if (key) addKey(message, key);
+  if (role === 'assistant' && mode === 'lesson' && saveable) addLessonEditor(message, answer, renderSaved);
   if (role === 'assistant') addReportControl(message, { id: crypto.randomUUID(), workspace, mode });
   if (saveable) {
     if (mode === 'practice' && /(?:^|\n)Practice questions\s*\n/i.test(answer)) {
