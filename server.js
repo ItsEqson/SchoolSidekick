@@ -13,6 +13,7 @@ const files = new Map([
   ['/style.css', ['style.css', 'text/css']],
   ['/app.js', ['app.js', 'text/javascript']],
   ['/documents.js', ['documents.js', 'text/javascript']],
+  ['/report.js', ['report.js', 'text/javascript']],
   ['/storage.js', ['storage.js', 'text/javascript']],
   ['/planner.js', ['planner.js', 'text/javascript']],
   ['/hints.js', ['hints.js', 'text/javascript']],

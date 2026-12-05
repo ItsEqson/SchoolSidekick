@@ -40,10 +40,10 @@ Plan: Collect as little information as possible, protect accounts, explain who c
 3. The user can, as a teacher, ask the AI to draft a lesson plan.
 4. The AI gives correct, safe answers to real questions.
 ## Added features
+- Users can report an AI reply with a reason. Reports stay on this browser and do not include the answer text; this first version does not send reports to staff.
 - Students can check answers they attempted to original Studying practice questions and see explanations for mistakes.
 - Teachers can generate an original practice test from approved notes, with a separate answer key and explanations. Review drafts before use. The current teacher workspace has no sign-in or account protection.
 ## Maybe later (not yet)
-- The user can press a Report this answer button on any AI reply.
 - The user can, as a teacher, edit an AI lesson plan before using it.
 - The user can choose a subject and grade level before asking questions.
 - The user can see the AI redirect off-topic questions back to schoolwork.

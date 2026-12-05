@@ -21,6 +21,12 @@ Saved work and calendar events stay in the browser. The online site starts with 
 
 ## What's done
 
+- Report this answer: each AI reply has a report control with a short reason list. Reports save only the reason, reply ID, workspace, tool, and time in this browser, with the newest 50 kept. The app clearly says they are not sent to staff or a moderator. This first version does not copy answer text or student details. Saved AI replies can also be reported.
+
+## Report this answer — December 4, 2026
+
+Open an AI reply, select **Report this answer**, choose a reason, and select **Save report**. The control confirms local saving and explains that it does not send the report to anyone. For unsafe or distressing content, students are directed to a trusted adult. The report data is kept on this browser only, with no answer text or personal details, and at most 50 recent reports. The control also appears on generated quizzes and saved replies. All 25 automated checks pass, including storage limits, required reasons, report feedback, and existing tool behavior.
+
 - Studying answer checks: after an original practice set, students can select **Check my practice answers**, enter their numbered attempts, and get explanations for mistakes. The AI checks only attempted questions from that conversation; it does not provide an answer key for unanswered questions or real tests. The existing Practice quiz continues to show its built-in explanations after submission.
 
 ## Practice answer checks — December 4, 2026
