@@ -147,20 +147,21 @@ function renderSaved() {
       const summary = document.createElement('summary');
       summary.append(textElement('span', item.label), textElement('strong', item.title));
       card.append(summary);
+      let lessonDocument;
       if (item.label === studentTools.hint.name) {
         const content = document.createElement('div');
         renderHint(content, item.answer);
         card.append(content);
       } else if (usesDocument(item.mode ?? modeForLabel(item.label))) {
         const content = document.createElement('div');
-        renderDocument(content, { title: item.title, text: item.answer, mode: item.mode ?? modeForLabel(item.label) });
+        lessonDocument = renderDocument(content, { title: item.title, text: item.answer, mode: item.mode ?? modeForLabel(item.label) });
         card.append(content);
       } else {
         card.append(textElement('p', item.answer));
       }
       if (item.key) addKey(card, item.key);
-      if (workspace === 'teacher' && (item.mode === 'lesson' || modeForLabel(item.label) === 'lesson')) {
-        addLessonEditor(card, item.answer, renderSaved);
+      if (workspace === 'teacher' && lessonDocument && (item.mode === 'lesson' || modeForLabel(item.label) === 'lesson')) {
+        addLessonEditor(card, lessonDocument, item.answer, renderSaved);
       }
       if (item.id && item.workspace) addReportControl(card, { id: item.id, workspace, mode: item.mode ?? modeForLabel(item.label) ?? 'saved' });
       const remove = textElement('button', 'Remove');
@@ -241,17 +242,18 @@ function addMessage(role, text, saveable = false) {
   const marker = role === 'assistant' && ['test', 'practiceTest'].includes(mode) ? heading.exec(text) : null;
   const answer = marker ? text.slice(0, marker.index).trim() : text;
   const key = marker ? text.slice(marker.index + marker[0].length).trim() : '';
+  let lessonDocument;
   if (role === 'assistant' && mode === 'hint') renderHint(content, answer);
   else if (role === 'assistant' && usesDocument(mode)) {
     const documentMode = mode === 'practice' && /(?:^|\n)\s*(?:\d+[.)]\s*)?(?:Correct|Keep practicing|Not quite|Incorrect|Try again)[!.:\s—-]/i.test(answer)
       ? 'practiceFeedback' : mode;
-    renderDocument(content, { title: tools[mode].result, text: answer, mode: documentMode });
+    lessonDocument = renderDocument(content, { title: tools[mode].result, text: answer, mode: documentMode });
     message.className += ' document-message';
   }
   else content.append(textElement('p', answer));
   message.append(content);
   if (key) addKey(message, key);
-  if (role === 'assistant' && mode === 'lesson' && saveable) addLessonEditor(message, answer, renderSaved);
+  if (role === 'assistant' && mode === 'lesson' && saveable) addLessonEditor(message, lessonDocument, answer, renderSaved);
   if (role === 'assistant') addReportControl(message, { id: crypto.randomUUID(), workspace, mode });
   if (saveable) {
     if (mode === 'practice' && /(?:^|\n)Practice questions\s*\n/i.test(answer)) {

@@ -1,11 +1,19 @@
 import { renderDocument } from './documents.js';
 import { saveAnswer } from './storage.js';
 
-export function addLessonEditor(container, original, onSaved) {
-  const details = document.createElement('details');
-  details.className = 'lesson-editor';
-  const summary = document.createElement('summary');
-  summary.textContent = 'Edit lesson plan';
+export function addLessonEditor(container, documentShell, original, onSaved) {
+  const paper = documentShell.children[1];
+  paper.className += ' editable-lesson';
+  paper.setAttribute('role', 'button');
+  paper.setAttribute('tabindex', '0');
+  paper.setAttribute('aria-label', 'Edit lesson plan');
+  const hint = document.createElement('span');
+  hint.className = 'document-edit-hint';
+  hint.textContent = 'Click the lesson to edit';
+  documentShell.children[0].append(hint);
+  const editor = document.createElement('section');
+  editor.className = 'lesson-editor';
+  editor.hidden = true;
   const label = document.createElement('label');
   label.textContent = 'Review and change the lesson before teaching it';
   const field = document.createElement('textarea');
@@ -22,8 +30,17 @@ export function addLessonEditor(container, original, onSaved) {
   saveButton.type = 'button';
   saveButton.textContent = 'Save edited copy';
   const preview = document.createElement('div');
+  const cancel = document.createElement('button');
+  cancel.type = 'button';
+  cancel.textContent = 'Back to lesson';
   const status = document.createElement('p');
   status.setAttribute('role', 'status');
+  const open = () => { documentShell.hidden = true; editor.hidden = false; field.focus(); };
+  paper.addEventListener('click', open);
+  paper.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+  });
+  cancel.addEventListener('click', () => { editor.hidden = true; documentShell.hidden = false; paper.focus(); });
   previewButton.addEventListener('click', () => {
     if (!field.value.trim()) { status.textContent = 'Add some lesson text first.'; return; }
     renderDocument(preview, { title: 'Edited lesson preview', text: field.value.trim(), mode: 'lesson' });
@@ -41,6 +58,6 @@ export function addLessonEditor(container, original, onSaved) {
       status.textContent = 'This browser could not save the edited lesson.';
     }
   });
-  details.append(summary, label, note, previewButton, saveButton, status, preview);
-  container.append(details);
+  editor.append(label, note, previewButton, saveButton, cancel, status, preview);
+  container.append(editor);
 }

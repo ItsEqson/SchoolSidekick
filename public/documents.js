@@ -125,4 +125,5 @@ export function renderDocument(container, { title, text, mode }) {
     update();
   }
   container.replaceChildren(shell);
+  return shell;
 }

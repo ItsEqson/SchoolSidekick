@@ -21,11 +21,13 @@ Saved work and calendar events stay in the browser. The online site starts with 
 
 ## What's done
 
-- Teacher lesson editing: generated and saved lesson plans have **Edit lesson plan**. Teachers can revise the text, preview it as an in-app document, and save an edited copy in Saved work. Edits stay in the browser and are not sent to the AI. The original draft stays available; teachers still need to check facts, timing, and materials before teaching.
+- Teacher lesson editing: click a generated or saved lesson to edit its text, preview it as an in-app document, and save an edited copy in Saved work. Edits stay in the browser and are not sent to the AI. The original draft stays available; teachers still need to check facts, timing, and materials before teaching.
 
 ## Teacher lesson editing — December 4, 2026
 
-Open **Teacher → Making lesson plans**, generate a draft, and choose **Edit lesson plan** beneath it. Change the text, preview it, and select **Save edited copy**. The same editor is available when reopening a saved lesson. Empty edits cannot be saved, and saved copies remain in the teacher workspace. All 26 automated tests pass, including preview, save, no AI request from the editor, and existing features.
+Editing update: click the lesson document itself (or focus it and press Enter or Space) to open the editor directly. The extra **Edit lesson plan** dropdown has been removed. **Back to lesson** returns to the original view. Preview and **Save edited copy** still work, including for saved lessons. All 26 automated tests pass.
+
+Open **Teacher → Making lesson plans**, generate a draft, and click the lesson document. Change the text, preview it, and select **Save edited copy**. The same editor is available when reopening a saved lesson. Empty edits cannot be saved, and saved copies remain in the teacher workspace. All 26 automated tests pass, including preview, save, no AI request from the editor, and existing features.
 
 - Report this answer: each AI reply has a report control with a short reason list. Reports save only the reason, reply ID, workspace, tool, and time in this browser, with the newest 50 kept. The app clearly says they are not sent to staff or a moderator. This first version does not copy answer text or student details. Saved AI replies can also be reported.
 
