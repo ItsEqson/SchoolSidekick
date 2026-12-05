@@ -21,6 +21,14 @@ Saved work and calendar events stay in the browser. The online site starts with 
 
 ## What's done
 
+- Studying answer checks: after an original practice set, students can select **Check my practice answers**, enter their numbered attempts, and get explanations for mistakes. The AI checks only attempted questions from that conversation; it does not provide an answer key for unanswered questions or real tests. The existing Practice quiz continues to show its built-in explanations after submission.
+
+## Practice answer checks — December 4, 2026
+
+In **Student → Studying**, generate practice questions, select **Check my practice answers**, replace the example line with your numbered attempts, and send. The reply gives kind feedback and explains mistakes for attempted questions only. The check uses the existing conversation context, so **Start a new conversation** clears the questions. Real exams and teacher tests remain outside this tool.
+
+Verification: all 23 automated tests pass, including the new context and safety-boundary check. A live comparison-fractions example checked an incorrect answer to question 1, explained that 2/3 > 3/5, and did not reveal answers to questions 2 or 3.
+
 - Student page: homework hints, a calendar, study guides and practice, class notes, essay feedback, and a school chatbot.
 - Homework helper gives numbered hints, a similar worked example, and an optional **Picture it** section with fraction bars or a simple labeled text diagram. It ends with **Your turn** and leaves the homework answer for the student. To try it, enter “How should I start adding 2/3 and 3/4? Please show a visual.” and click **Get a hint**.
 - Teacher page: short writing feedback, one-day lesson plans, and activities and tests with a collapsible answer key. Remove student details before submitting work and review drafts before use.

@@ -244,6 +244,16 @@ function addMessage(role, text, saveable = false) {
   message.append(content);
   if (key) addKey(message, key);
   if (saveable) {
+    if (mode === 'practice' && /(?:^|\n)Practice questions\s*\n/i.test(answer)) {
+      const check = textElement('button', 'Check my practice answers');
+      check.type = 'button';
+      check.className = 'secondary';
+      check.addEventListener('click', () => {
+        if (!question.value.trim()) question.value = 'My answers to the practice questions:\n1. ';
+        question.focus();
+      });
+      message.append(check);
+    }
     const button = textElement('button', 'Save this answer');
     button.type = 'button';
     button.className = 'secondary';
