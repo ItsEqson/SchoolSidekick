@@ -2,6 +2,7 @@ import { loadSaved, removeAnswer, saveAnswer } from './storage.js';
 import { renderPlanner } from './planner.js';
 import { renderHint } from './hints.js';
 import { renderQuiz } from './quiz.js';
+import { renderDocument, usesDocument } from './documents.js';
 
 const studentTools = {
   hint: {
@@ -127,7 +128,10 @@ function textElement(tag, text) {
 
 function addKey(container, key) {
   const details = document.createElement('details');
-  details.append(textElement('summary', 'Teacher answer key'), textElement('p', key));
+  details.className = 'teacher-key';
+  const content = document.createElement('div');
+  renderDocument(content, { title: 'Answers and explanations', text: key, mode: 'practiceTest' });
+  details.append(textElement('summary', 'Teacher answer key'), content);
   container.append(details);
 }
 
@@ -144,6 +148,10 @@ function renderSaved() {
       if (item.label === studentTools.hint.name) {
         const content = document.createElement('div');
         renderHint(content, item.answer);
+        card.append(content);
+      } else if (usesDocument(item.mode ?? modeForLabel(item.label))) {
+        const content = document.createElement('div');
+        renderDocument(content, { title: item.title, text: item.answer, mode: item.mode ?? modeForLabel(item.label) });
         card.append(content);
       } else {
         card.append(textElement('p', item.answer));
@@ -172,6 +180,11 @@ function renderSaved() {
 function showStorageError() {
   savedError.textContent = 'Your browser couldn’t read or update saved work.';
   savedError.hidden = false;
+}
+
+function modeForLabel(label) {
+  if (['Lesson', 'Sample lesson'].includes(label)) return 'lesson';
+  return Object.entries({ ...studentTools, ...teacherTools }).find(([, tool]) => tool.name === label)?.[0];
 }
 
 function selectTool(mode) {
@@ -223,6 +236,10 @@ function addMessage(role, text, saveable = false) {
   const answer = marker ? text.slice(0, marker.index).trim() : text;
   const key = marker ? text.slice(marker.index + marker[0].length).trim() : '';
   if (role === 'assistant' && mode === 'hint') renderHint(content, answer);
+  else if (role === 'assistant' && usesDocument(mode)) {
+    renderDocument(content, { title: tools[mode].result, text: answer, mode });
+    message.className += ' document-message';
+  }
   else content.append(textElement('p', answer));
   message.append(content);
   if (key) addKey(message, key);
@@ -243,7 +260,7 @@ function addMessage(role, text, saveable = false) {
 }
 
 function makeAnswer(label, title, answer, key = '') {
-  return { id: crypto.randomUUID(), workspace, label, title, answer, key };
+  return { id: crypto.randomUUID(), workspace, label, title, answer, key, mode: currentMode };
 }
 
 function saveWork(item, button) {

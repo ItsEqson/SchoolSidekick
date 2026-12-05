@@ -55,7 +55,7 @@ test('composer continues, isolates tools, preserves failed input, and resets con
     fail = true;
     await send('Add a diagram');
     assert.equal(node('#question').value, 'Add a diagram');
-    assert.equal(node('#chat').children.filter((message) => message.className === 'message assistant').length, 2);
+    assert.equal(node('#chat').children.filter((message) => message.className.split(' ').includes('assistant')).length, 2);
     fail = false;
     choose('feedback');
     await send('Review my paragraph');

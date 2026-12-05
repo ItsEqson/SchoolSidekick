@@ -36,6 +36,7 @@ test('teacher practice key stays collapsed, survives save/reload, and stays out 
     await node('#ask-form').listeners.submit({ preventDefault() {} });
   };
   const keyIn = (container) => container.children.find((child) => child.tag === 'details');
+  const textOf = (element) => [element.textContent ?? '', ...element.children.map(textOf)].join('\n');
   try {
     await import('../public/app.js?teacher-practice');
     choose('practiceTest');
@@ -46,8 +47,9 @@ test('teacher practice key stays collapsed, survives save/reload, and stays out 
     const message = node('#chat').children[1];
     const key = keyIn(message);
     assert.equal(key.open, false);
-    assert.match(key.children[1].textContent, /2\/4\nWhy:/);
-    assert.doesNotMatch(message.children[1].children[0].textContent, /2\/4/);
+    assert.match(textOf(key), /2\/4\nWhy:/);
+    assert.doesNotMatch(textOf(message.children[1]), /2\/4/);
+    assert.match(textOf(message.children[1]), /Practice test draft/);
     message.children.at(-1).listeners.click();
     assert.equal(JSON.parse(stored)[0].workspace, 'teacher');
     assert.match(JSON.parse(stored)[0].key, /Why:/);
@@ -63,7 +65,7 @@ test('teacher practice key stays collapsed, survives save/reload, and stays out 
     choose('saved');
     const savedKey = keyIn(node('#saved-items').children[0]);
     assert.equal(savedKey.open, false);
-    assert.match(savedKey.children[1].textContent, /2\/4/);
+    assert.match(textOf(savedKey), /2\/4/);
     nodes = new Map();
     globalThis.location.pathname = '/student';
     await import('../public/app.js?student-practice-isolation');

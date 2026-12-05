@@ -29,6 +29,16 @@ Saved work and calendar events stay in the browser. The online site starts with 
 - Both pages are available on the local preview. They organize tools and saved work by role, with no separate accounts or sign-in.
 - AI tools answer within their own purpose and redirect unrelated requests. The calendar saves events without using AI.
 
+## In-app documents and slides — December 4, 2026
+
+Study guides, class notes, essay feedback, teacher feedback, lesson plans, activities, and practice tests now appear as documents inside SchoolSidekick. The document view gives headings, paragraphs, lists, and numbered questions their own spacing. Teacher answer keys use the same formatting and remain separate and collapsed. No external document service is needed.
+
+Study guides, notes, and lesson plans with multiple sections have **Document** and **Slides** buttons. Slides show one existing section at a time with **Previous**, **Next**, and a slide count. Switching back to Document shows all sections. Tests and essay feedback stay in document form. Slides reuse the original text rather than asking AI to shorten it.
+
+Saving preserves the original response and separate teacher key. Reopening saved work applies the document layout, including older saves identified by their tool label. Follow-up context, homework hint visuals, interactive quizzes, the calendar, and the existing safety instructions keep their current behavior. AI content is rendered as text, never inserted as HTML.
+
+Verification: all 22 automated checks pass. New checks cover headings, lists, numbering, safe text rendering, slide navigation, and returning to the complete document. Existing checks cover follow-ups, saves, teacher key separation, quizzes, hint visuals, and key handling. Browser checks generated a water-cycle practice test, expanded its formatted answer key, saved and reopened it after reload with the key collapsed, and generated a lesson and navigated its slides.
+
 ## Teacher practice tests — November 21, 2026
 
 Added a separate **Practice test** tool to the teacher workspace. The existing activities-and-tests tool remains available. The simplest version creates six original short-answer questions, or a requested count from 1 to 12, from teacher-approved notes pasted with the topic and grade. Missing notes trigger a clarification. Each numbered answer has an explanation, and every draft asks the teacher to check it against the approved notes before sharing.
