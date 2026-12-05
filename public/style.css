@@ -110,6 +110,11 @@ textarea::placeholder, #event-title::placeholder { color: #5e6e67; }
 .quiz-option span { overflow-wrap: anywhere; }
 .quiz-feedback { padding: 12px; margin-top: 10px; background: var(--green); border-radius: 8px; line-height: 1.5; }
 .quiz-feedback p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.quiz-question.is-correct, .quiz-feedback.is-correct, .practice-correct { background: #e6f4e9; border-color: #3d8b5b; color: #174b2b; }
+.quiz-question.is-incorrect, .quiz-feedback.is-incorrect, .practice-incorrect { background: #fce8e6; border-color: #c64c44; color: #79241e; }
+.quiz-question.is-correct .quiz-option:has(input:checked) { background: #d5ecd9; border-color: #3d8b5b; }
+.quiz-question.is-incorrect .quiz-option:has(input:checked) { background: #f7d8d4; border-color: #c64c44; }
+.practice-correct, .practice-incorrect { border: 1px solid; border-radius: 8px; padding: 10px 12px !important; }
 .quiz-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .quiz-score { font-weight: 700; line-height: 1.5; }
 

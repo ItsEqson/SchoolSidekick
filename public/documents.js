@@ -1,4 +1,4 @@
-const documentModes = new Set(['practice', 'notes', 'essay', 'feedback', 'lesson', 'test', 'practiceTest']);
+const documentModes = new Set(['practice', 'practiceFeedback', 'notes', 'essay', 'feedback', 'lesson', 'test', 'practiceTest']);
 export const usesDocument = (mode) => documentModes.has(mode);
 
 const clean = (text) => text.replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1');
@@ -44,7 +44,7 @@ function element(tag, text, className) {
   return node;
 }
 
-function renderSection(section, index) {
+function renderSection(section, index, mode) {
   const panel = element('section', undefined, 'document-section');
   if (section.title) panel.append(element('h4', section.title));
   let list;
@@ -52,7 +52,12 @@ function renderSection(section, index) {
   let previousNumber;
   for (const block of section.blocks) {
     if (block.type === 'paragraph') {
-      panel.append(element('p', block.text));
+      const paragraph = element('p', block.text);
+      if (mode === 'practiceFeedback') {
+        if (/^Correct(?:!|\.|\s|\s*[-—:])/i.test(block.text)) paragraph.className = 'practice-correct';
+        else if (/^(?:Keep practicing|Not quite|Incorrect|Try again)(?:!|\.|\s|\s*[-—:])/i.test(block.text)) paragraph.className = 'practice-incorrect';
+      }
+      panel.append(paragraph);
       list = null;
     } else {
       if (!list || previousType !== block.type
@@ -61,7 +66,12 @@ function renderSection(section, index) {
         if (block.type === 'numbered') list.setAttribute('start', String(block.number));
         panel.append(list);
       }
-      list.append(element('li', block.text));
+      const item = element('li', block.text);
+      if (mode === 'practiceFeedback') {
+        if (/^Correct(?:!|\.|\s|\s*[-—:])/i.test(block.text)) item.className = 'practice-correct';
+        else if (/^(?:Keep practicing|Not quite|Incorrect|Try again)(?:!|\.|\s|\s*[-—:])/i.test(block.text)) item.className = 'practice-incorrect';
+      }
+      list.append(item);
     }
     previousType = block.type;
     previousNumber = block.number;
@@ -78,7 +88,7 @@ export function renderDocument(container, { title, text, mode }) {
   toolbar.append(element('span', 'SchoolSidekick · Document', 'document-label'));
   const paper = element('div', undefined, 'document-paper');
   paper.append(element('h3', title, 'document-title'));
-  const pages = sections.map(renderSection);
+  const pages = sections.map((section, index) => renderSection(section, index, mode));
   paper.append(...pages);
   shell.append(toolbar, paper);
   // Slides reuse the same content, never summarize away details or reveal keys.

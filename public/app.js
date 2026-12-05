@@ -237,7 +237,9 @@ function addMessage(role, text, saveable = false) {
   const key = marker ? text.slice(marker.index + marker[0].length).trim() : '';
   if (role === 'assistant' && mode === 'hint') renderHint(content, answer);
   else if (role === 'assistant' && usesDocument(mode)) {
-    renderDocument(content, { title: tools[mode].result, text: answer, mode });
+    const documentMode = mode === 'practice' && /(?:^|\n)\s*(?:\d+[.)]\s*)?(?:Correct|Keep practicing|Not quite|Incorrect|Try again)[!.:\s—-]/i.test(answer)
+      ? 'practiceFeedback' : mode;
+    renderDocument(content, { title: tools[mode].result, text: answer, mode: documentMode });
     message.className += ' document-message';
   }
   else content.append(textElement('p', answer));
@@ -258,6 +260,7 @@ function addMessage(role, text, saveable = false) {
     button.type = 'button';
     button.className = 'secondary';
     const item = makeAnswer(tools[mode].name, tools[mode].result ?? 'Chat answer', answer, key);
+    if (mode === 'practice' && /(?:^|\n)\s*(?:\d+[.)]\s*)?(?:Correct|Keep practicing|Not quite|Incorrect|Try again)[!.:\s—-]/i.test(answer)) item.mode = 'practiceFeedback';
     button.addEventListener('click', () => saveWork(item, button));
     message.append(button);
   }

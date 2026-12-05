@@ -25,6 +25,8 @@ Saved work and calendar events stay in the browser. The online site starts with 
 
 ## Practice answer checks — December 4, 2026
 
+Feedback color fix: correct Practice quiz choices and explanations now appear green; incorrect ones appear red. Studying feedback also colors clearly labeled correct and incorrect attempts, including saved feedback when reopened. The words “Correct” and “Keep practicing” remain visible, so color is not the only signal. All 23 automated tests pass.
+
 In **Student → Studying**, generate practice questions, select **Check my practice answers**, replace the example line with your numbered attempts, and send. The reply gives kind feedback and explains mistakes for attempted questions only. The check uses the existing conversation context, so **Start a new conversation** clears the questions. Real exams and teacher tests remain outside this tool.
 
 Verification: all 23 automated tests pass, including the new context and safety-boundary check. A live comparison-fractions example checked an incorrect answer to question 1, explained that 2/3 > 3/5, and did not reveal answers to questions 2 or 3.

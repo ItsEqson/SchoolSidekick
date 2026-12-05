@@ -63,6 +63,8 @@ export function renderQuiz(container, data, onSave) {
     grade = gradeQuiz(quiz, choices);
     grade.results.forEach((result, index) => {
       const note = feedback[index];
+      note.className = `quiz-feedback ${result.correct ? 'is-correct' : 'is-incorrect'}`;
+      form.querySelectorAll('fieldset')[index].className = `quiz-question ${result.correct ? 'is-correct' : 'is-incorrect'}`;
       note.replaceChildren(element('strong', result.correct ? 'Correct!' : 'Keep practicing.'),
         element('p', `Correct answer: ${result.options[result.correctIndex]}`), element('p', result.explanation));
       note.hidden = false;
@@ -78,7 +80,8 @@ export function renderQuiz(container, data, onSave) {
   retry.addEventListener('click', () => {
     form.reset();
     for (const input of form.querySelectorAll('input')) input.disabled = false;
-    for (const note of feedback) { note.hidden = true; note.replaceChildren(); }
+    for (const note of feedback) { note.hidden = true; note.className = 'quiz-feedback'; note.replaceChildren(); }
+    for (const fieldset of form.querySelectorAll('fieldset')) fieldset.className = 'quiz-question';
     finished = false;
     grade = undefined;
     check.hidden = false;

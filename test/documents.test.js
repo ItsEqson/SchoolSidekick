@@ -53,5 +53,11 @@ test('slides retain all sections, obey navigation limits, and return to the whol
     assert.equal(usesDocument('hint'), false);
     assert.equal(usesDocument('chat'), false);
     assert.equal(usesDocument('quiz'), false);
+    renderDocument(root, { title: 'Practice feedback', text: '1. Correct! Equivalent fractions match.\n2. Keep practicing. Try a common denominator.', mode: 'practiceFeedback' });
+    const feedbackList = root.children[0].children[1].children[1].children[0];
+    assert.equal(feedbackList.children[0].className, 'practice-correct');
+    assert.equal(feedbackList.children[1].className, 'practice-incorrect');
+    renderDocument(root, { title: 'One answer', text: 'Keep practicing. Compare the denominators.', mode: 'practiceFeedback' });
+    assert.equal(root.children[0].children[1].children[1].children[0].className, 'practice-incorrect');
   } finally { globalThis.document = original; }
 });
