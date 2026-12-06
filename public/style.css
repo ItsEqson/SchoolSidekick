@@ -115,6 +115,9 @@ textarea::placeholder, #event-title::placeholder { color: #5e6e67; }
 .lesson-editor p { color: var(--muted); font-size: 13px; line-height: 1.5; }
 .lesson-editor button { margin: 8px 8px 8px 0; border: 1px solid var(--teal); border-radius: 8px; background: white; color: var(--teal); padding: 8px 12px; font-weight: 700; }
 .lesson-editor > div { margin-top: 12px; }
+.print-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.print-actions button { font-size: 13px; }
+#print-sheet { display: none; }
 .quiz-panel { margin-top: 20px; }
 .quiz-panel h3 { margin-bottom: 8px; }
 .quiz-panel > p { color: var(--muted); line-height: 1.5; }
@@ -277,4 +280,14 @@ body[data-sidebar-open="false"] .sidebar-toggle { left: 12px; }
   .document-paper { margin: 12px 8px; padding: 20px 16px; }
   .document-toolbar { padding: 10px; }
   .slide-navigation { flex-wrap: wrap; padding-inline: 10px; }
+}
+@media print {
+  @page { margin: 15mm; }
+  body { margin: 0; background: #fff; }
+  body > *:not(#print-sheet) { display: none !important; }
+  #print-sheet { display: block; }
+  #print-sheet .study-document { border: 0; background: #fff; overflow: visible; }
+  #print-sheet .document-toolbar, #print-sheet .slide-navigation { display: none !important; }
+  #print-sheet .document-paper { margin: 0; padding: 0; max-width: none; border: 0; box-shadow: none; }
+  #print-sheet .document-section { break-inside: avoid; }
 }

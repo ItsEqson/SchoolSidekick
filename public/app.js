@@ -5,6 +5,7 @@ import { renderQuiz } from './quiz.js';
 import { renderDocument, usesDocument } from './documents.js';
 import { addReportControl } from './report.js';
 import { addLessonEditor } from './lesson-edit.js';
+import { addPrintControls } from './print.js';
 
 const studentTools = {
   hint: {
@@ -160,6 +161,7 @@ function renderSaved() {
         card.append(textElement('p', item.answer));
       }
       if (item.key) addKey(card, item.key);
+      if (workspace === 'teacher') addPrintControls(card, { mode: item.mode ?? modeForLabel(item.label), answer: item.answer, key: item.key });
       if (workspace === 'teacher' && lessonDocument && (item.mode === 'lesson' || modeForLabel(item.label) === 'lesson')) {
         addLessonEditor(card, lessonDocument, item.answer, renderSaved);
       }
@@ -253,6 +255,7 @@ function addMessage(role, text, saveable = false) {
   else content.append(textElement('p', answer));
   message.append(content);
   if (key) addKey(message, key);
+  if (role === 'assistant' && saveable && isTeacher) addPrintControls(message, { mode, answer, key });
   if (role === 'assistant' && mode === 'lesson' && saveable) addLessonEditor(message, lessonDocument, answer, renderSaved);
   if (role === 'assistant') addReportControl(message, { id: crypto.randomUUID(), workspace, mode });
   if (saveable) {

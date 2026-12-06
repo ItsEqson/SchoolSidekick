@@ -1,5 +1,6 @@
 import { renderDocument } from './documents.js';
 import { saveAnswer } from './storage.js';
+import { printSchoolDocument } from './print.js';
 
 export function addLessonEditor(container, documentShell, original, onSaved) {
   const paper = documentShell.children[1];
@@ -29,6 +30,9 @@ export function addLessonEditor(container, documentShell, original, onSaved) {
   const saveButton = document.createElement('button');
   saveButton.type = 'button';
   saveButton.textContent = 'Save edited copy';
+  const printButton = document.createElement('button');
+  printButton.type = 'button';
+  printButton.textContent = 'Print edited lesson';
   const preview = document.createElement('div');
   const cancel = document.createElement('button');
   cancel.type = 'button';
@@ -46,6 +50,11 @@ export function addLessonEditor(container, documentShell, original, onSaved) {
     renderDocument(preview, { title: 'Edited lesson preview', text: field.value.trim(), mode: 'lesson' });
     status.textContent = 'Preview updated. Review it before teaching.';
   });
+  printButton.addEventListener('click', () => {
+    const text = field.value.trim();
+    if (!text) { status.textContent = 'Add some lesson text first.'; return; }
+    printSchoolDocument({ title: 'Edited lesson plan', text, mode: 'lesson' });
+  });
   saveButton.addEventListener('click', () => {
     const answer = field.value.trim();
     if (!answer || answer.length > 12000) { status.textContent = 'Enter a lesson of up to 12,000 characters.'; return; }
@@ -58,6 +67,6 @@ export function addLessonEditor(container, documentShell, original, onSaved) {
       status.textContent = 'This browser could not save the edited lesson.';
     }
   });
-  editor.append(label, note, previewButton, saveButton, cancel, status, preview);
+  editor.append(label, note, previewButton, saveButton, printButton, cancel, status, preview);
   container.append(editor);
 }

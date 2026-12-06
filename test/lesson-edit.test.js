@@ -27,7 +27,8 @@ test('teacher edits and saves a separate lesson copy without sending text to AI'
     let refreshed = 0;
     addLessonEditor(container, shell, 'Original 45-minute lesson.', () => { refreshed++; });
     const editor = container.children[0];
-    const [label, , previewButton, saveButton, back, status, preview] = editor.children;
+    const [label, , previewButton, saveButton, printButton, back, status, preview] = editor.children;
+    assert.equal(printButton.textContent, 'Print edited lesson');
     assert.equal(paper['aria-label'], 'Edit lesson plan');
     assert.equal(editor.hidden, true);
     paper.listeners.click();

@@ -40,6 +40,7 @@ Plan: Collect as little information as possible, protect accounts, explain who c
 3. The user can, as a teacher, ask the AI to draft a lesson plan.
 4. The AI gives correct, safe answers to real questions.
 ## Added features
+- Teachers can print lesson plans and practice tests. Student questions and teacher answer keys have separate print buttons.
 - Teachers can edit and preview AI lesson plans in the app, then save an edited copy in their browser. They must check the plan before teaching.
 - Users can report an AI reply with a reason. Reports stay on this browser and do not include the answer text; this first version does not send reports to staff.
 - Students can check answers they attempted to original Studying practice questions and see explanations for mistakes.
@@ -48,7 +49,6 @@ Plan: Collect as little information as possible, protect accounts, explain who c
 - The user can choose a subject and grade level before asking questions.
 - The user can see the AI redirect off-topic questions back to schoolwork.
 - The user can, as a teacher, get grading ideas for a pasted student answer.
-- The user can print a lesson plan or practice test.
 ## My AI’s instructions
 - When it answers: The user types a question about, for students, homework helping, student time organizer, studying, note taking, writing essays and, question for the AI that they are afraid to say in class and presses ask. The user types a prompt or question about, for teachers, grading work, making lesson plans, and creating activities and test.
 - Its job: My AI helps by answering student and teachers questions about school topics and if it doesn't have to do with that the AI will say I can't answer that. My AI also helps by giving test and answers to them and making a whole lesson plan for teachers to teach during classes. It answers questions about  homework helping, student time organizer, studying, note taking, writing essays and, question for the AI that they are afraid to say in class and presses ask,  grading work, making lesson plans, and creating activities and test.

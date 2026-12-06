@@ -21,6 +21,8 @@ Saved work and calendar events stay in the browser. The online site starts with 
 
 ## What's done
 
+- Teacher printing: generated and saved lesson plans have a **Print lesson plan** button. The lesson editor also has **Print edited lesson** for the current text. Practice tests have separate **Print student test** and **Print answer key** buttons, so the key does not appear on the student copy. Printing opens the browser print dialog with only the selected document. Teachers still need to check AI drafts before use. Verified with `npm test`.
+
 - Teacher lesson editing: click a generated or saved lesson to edit its text, preview it as an in-app document, and save an edited copy in Saved work. Edits stay in the browser and are not sent to the AI. The original draft stays available; teachers still need to check facts, timing, and materials before teaching.
 
 ## Teacher lesson editing — December 4, 2026
