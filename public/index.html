@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffca24">
+  <meta name="theme-color" content="#496b53">
   <title>SchoolSidekick</title>
   <link rel="stylesheet" href="/style.css">
   <script type="module" src="/app.js"></script>
 </head>
 <body data-sidebar-open="true">
+  <a class="skip-link" href="#main-content">Skip to workspace</a>
   <button id="sidebar-toggle" class="sidebar-toggle" type="button" aria-expanded="true" aria-controls="workspace-header workspace-sidebar" aria-label="Hide sidebar" title="Hide sidebar">☰</button>
   <header class="site-header" id="workspace-header">
     <div class="header-inner">
@@ -19,25 +20,30 @@
       </nav>
     </div>
   </header>
-  <main class="layout">
+  <aside class="sidebar" id="workspace-sidebar">
+    <nav aria-labelledby="tool-heading">
+      <h2 id="tool-heading">Your workspace</h2>
+      <div id="tool-menu"></div>
+    </nav>
+    <p class="sidebar-note">A little help. A lot of possibility.</p>
+  </aside>
+  <main class="layout" id="main-content" tabindex="-1">
     <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Your learning companion</p>
       <h1 id="page-title"></h1>
       <p id="page-description"></p>
     </section>
 
     <div class="work-area">
-      <aside class="sidebar" id="workspace-sidebar">
-        <nav aria-labelledby="tool-heading">
-          <h2 id="tool-heading">Your workspace</h2>
-          <div id="tool-menu"></div>
-        </nav>
-        <p class="sidebar-note">A little help. A lot of possibility.</p>
-      </aside>
-
       <section class="workspace" aria-labelledby="active-tool">
         <h2 id="active-tool"></h2>
         <p id="tool-description" class="tool-description"></p>
         <div id="ai-panel">
+          <div class="workspace-welcome">
+            <span class="welcome-icon" aria-hidden="true">✦</span>
+            <h3>A little help to get you going.</h3>
+            <p>Share what you’re working on below, or try an example to get started.</p>
+          </div>
           <div id="chat" class="chat" role="log" aria-label="Conversation" aria-live="polite"></div>
           <form class="ask-form" id="ask-form">
             <label for="question" id="question-label"></label>

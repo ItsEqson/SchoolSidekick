@@ -142,7 +142,8 @@ function renderSaved() {
   savedItems.replaceChildren();
   try {
     const items = loadSaved(workspace);
-    if (!items.length) savedItems.textContent = 'Your saved work will appear here.';
+    savedItems.className = items.length ? 'saved-items' : 'saved-items is-empty';
+    if (!items.length) savedItems.textContent = 'Your saved work will appear here. Save an answer from any tool to keep it for later.';
     for (const item of items) {
       const card = document.createElement('details');
       const summary = document.createElement('summary');
